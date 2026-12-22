@@ -1,3 +1,43 @@
+# Лабораторная №5 — NiFi и Metabase
+
+## Запуск
+
+```powershell
+docker compose up -d --build
+docker compose logs -f producer
+```
+
+После `DONE: 10000 JSON messages acknowledged by Kafka` — `Ctrl+C`.
+
+[NiFi](http://localhost:8083/nifi): поток `BigDataNiFi Lab5`, экспорт — `nifi/flow.json`.
+[Metabase](http://localhost:3000): `lab@example.com` / `LabMetabase123!`. Открой дашборд **BigDataNiFi — продажи**: 18 готовых визуализаций.
+
+Для своего графика: **+ Создать → SQL-запрос → BigDataNiFi PostgreSQL → Визуализация → Сохранить на дашборд**.
+
+PostgreSQL: `localhost:5437`, база `lab_db`, пользователь и пароль `postgres`. Покупки — `raw_sales`, SQL-витрины — `report_*`.
+
+## Проверка
+
+```powershell
+docker compose run --rm --no-deps setup check
+```
+
+В PostgreSQL:
+
+```sql
+SELECT count(*) AS sales, sum(sale_quantity) AS units,
+       sum(sale_total_price) AS revenue
+FROM sales;
+```
+
+Ожидается: `10000 | 54623 | 2529852.12`.
+
+Повторная отправка без дублей:
+
+```powershell
+docker compose run --rm --no-deps producer
+```
+
 # BigDataNiFi
 Анализ больших данных - лабораторная работа №5 - Low-code с помощью NiFi и визуализация данных в Metabase
 

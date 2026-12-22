@@ -1,0 +1,198 @@
+[
+  {
+    "name": "??????: ??? ?? ??????????",
+    "display": "bar",
+    "query": "SELECT product_name, units FROM report_products WHERE row_type = 'product' AND sales_rank <= 10 ORDER BY sales_rank",
+    "visualization_settings": {
+      "graph.dimensions": [
+        "product_name"
+      ],
+      "graph.metrics": [
+        "units"
+      ],
+      "graph.show_values": true
+    }
+  },
+  {
+    "name": "??????: ??????? ?? ??????????",
+    "display": "bar",
+    "query": "SELECT product_category, revenue FROM report_products WHERE row_type = 'category' ORDER BY revenue DESC",
+    "visualization_settings": {
+      "graph.dimensions": [
+        "product_category"
+      ],
+      "graph.metrics": [
+        "revenue"
+      ],
+      "graph.show_values": true
+    }
+  },
+  {
+    "name": "??????: ??????? ? ??????",
+    "display": "table",
+    "query": "SELECT product_name, avg_rating, review_count FROM report_products WHERE row_type = 'product' ORDER BY product_name",
+    "visualization_settings": {}
+  },
+  {
+    "name": "???????: ??? ?? ????? ???????",
+    "display": "bar",
+    "query": "SELECT customer_email, revenue FROM report_customers WHERE row_type = 'customer' AND spending_rank <= 10 ORDER BY spending_rank",
+    "visualization_settings": {
+      "graph.dimensions": [
+        "customer_email"
+      ],
+      "graph.metrics": [
+        "revenue"
+      ],
+      "graph.show_values": true
+    }
+  },
+  {
+    "name": "???????: ????????????? ?? ???????",
+    "display": "bar",
+    "query": "SELECT customer_country, customer_count FROM report_customers WHERE row_type = 'country' ORDER BY customer_count DESC, customer_country LIMIT 20",
+    "visualization_settings": {
+      "graph.dimensions": [
+        "customer_country"
+      ],
+      "graph.metrics": [
+        "customer_count"
+      ],
+      "graph.show_values": true
+    }
+  },
+  {
+    "name": "???????: ??????? ???",
+    "display": "table",
+    "query": "SELECT customer_email, sales_count, avg_check FROM report_customers WHERE row_type = 'customer' ORDER BY revenue DESC, customer_email LIMIT 20",
+    "visualization_settings": {}
+  },
+  {
+    "name": "?????: ??????? ?? ???????",
+    "display": "line",
+    "query": "SELECT period, revenue FROM report_time WHERE row_type = 'month' ORDER BY period",
+    "visualization_settings": {
+      "graph.dimensions": [
+        "period"
+      ],
+      "graph.metrics": [
+        "revenue"
+      ],
+      "graph.show_values": true
+    }
+  },
+  {
+    "name": "?????: ??????? ?? ?????",
+    "display": "bar",
+    "query": "SELECT period, revenue FROM report_time WHERE row_type = 'year' ORDER BY period",
+    "visualization_settings": {
+      "graph.dimensions": [
+        "period"
+      ],
+      "graph.metrics": [
+        "revenue"
+      ],
+      "graph.show_values": true
+    }
+  },
+  {
+    "name": "?????: ????????? ???????? ? ?????? ??????",
+    "display": "table",
+    "query": "SELECT period, revenue, previous_revenue, revenue_change_pct, avg_order_size, avg_check FROM report_time WHERE row_type = 'month' ORDER BY period",
+    "visualization_settings": {}
+  },
+  {
+    "name": "????????: ??? ?? ???????",
+    "display": "bar",
+    "query": "SELECT store_name, revenue FROM report_stores WHERE row_type = 'store' AND revenue_rank <= 5 ORDER BY revenue_rank",
+    "visualization_settings": {
+      "graph.dimensions": [
+        "store_name"
+      ],
+      "graph.metrics": [
+        "revenue"
+      ],
+      "graph.show_values": true
+    }
+  },
+  {
+    "name": "????????: ??????? ?? ??????? ? ???????",
+    "display": "table",
+    "query": "SELECT store_country, store_city, sales_count, revenue FROM report_stores WHERE row_type = 'location' ORDER BY revenue DESC LIMIT 20",
+    "visualization_settings": {}
+  },
+  {
+    "name": "????????: ??????? ???",
+    "display": "table",
+    "query": "SELECT store_name, avg_check FROM report_stores WHERE row_type = 'store' ORDER BY revenue DESC LIMIT 20",
+    "visualization_settings": {}
+  },
+  {
+    "name": "??????????: ??? ?? ???????",
+    "display": "bar",
+    "query": "SELECT supplier_name, revenue FROM report_suppliers WHERE row_type = 'supplier' AND revenue_rank <= 5 ORDER BY revenue_rank",
+    "visualization_settings": {
+      "graph.dimensions": [
+        "supplier_name"
+      ],
+      "graph.metrics": [
+        "revenue"
+      ],
+      "graph.show_values": true
+    }
+  },
+  {
+    "name": "??????????: ??????? ???? ???????",
+    "display": "bar",
+    "query": "SELECT supplier_name, avg_product_price FROM report_suppliers WHERE row_type = 'supplier' ORDER BY revenue DESC LIMIT 10",
+    "visualization_settings": {
+      "graph.dimensions": [
+        "supplier_name"
+      ],
+      "graph.metrics": [
+        "avg_product_price"
+      ],
+      "graph.show_values": true
+    }
+  },
+  {
+    "name": "??????????: ??????? ?? ???????",
+    "display": "bar",
+    "query": "SELECT supplier_country, revenue FROM report_suppliers WHERE row_type = 'country' ORDER BY revenue DESC LIMIT 20",
+    "visualization_settings": {
+      "graph.dimensions": [
+        "supplier_country"
+      ],
+      "graph.metrics": [
+        "revenue"
+      ],
+      "graph.show_values": true
+    }
+  },
+  {
+    "name": "????????: ?????? ? ?????? ????????",
+    "display": "table",
+    "query": "SELECT product_name, avg_rating, best_rating_rank, worst_rating_rank FROM report_quality ORDER BY best_rating_rank",
+    "visualization_settings": {}
+  },
+  {
+    "name": "????????: ?????????? ???????? ? ??????",
+    "display": "scalar",
+    "query": "SELECT DISTINCT rating_sales_correlation FROM report_quality",
+    "visualization_settings": {}
+  },
+  {
+    "name": "????????: ?????????? ???????",
+    "display": "bar",
+    "query": "SELECT product_name, review_count FROM report_quality ORDER BY reviews_rank",
+    "visualization_settings": {
+      "graph.dimensions": [
+        "product_name"
+      ],
+      "graph.metrics": [
+        "review_count"
+      ],
+      "graph.show_values": true
+    }
+  }
+]
